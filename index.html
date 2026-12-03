@@ -394,8 +394,6 @@
   #panel-when:disabled { opacity: .6; }
   .done-msg { margin: 16px 0 0; font-weight: 500; }
   .form-note { margin: 12px 0 0; font-size: 0.9rem; color: var(--muted); }
-  .was { font-size: 0.85em; font-weight: 700; color: var(--warn); margin-right: 6px; text-decoration: line-through; text-decoration-thickness: 1.5px; text-decoration-color: color-mix(in srgb, var(--warn) 75%, transparent); letter-spacing: 0.01em; }
-  .recap .total .was { color: inherit; text-decoration-color: currentColor; opacity: .75; }
   .feat.inc { font-weight: 600; }
   .feat.inc.no { color: var(--warn); font-weight: 700; }
   .feat.inc.no::before { background: var(--warn); }
@@ -442,12 +440,6 @@
     position: absolute; left: 6px; top: 6px; padding: 3px 8px; border-radius: 999px;
     background: var(--sky); color: var(--navy); font-size: 0.58rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
   }
-  .sticker { position: absolute; right: 8px; bottom: 6px; z-index: 2; width: 42px; height: 42px; border-radius: 50%; display: grid; place-content: center; text-align: center; line-height: 1;
-    background: var(--sky); color: var(--navy); border: 2px solid #fff; box-shadow: 0 3px 10px rgba(10, 26, 66, .45); transform: rotate(-9deg); font-weight: 800; font-size: 0.82rem; letter-spacing: -0.01em;
-    animation: sticker-pop .5s cubic-bezier(.34, 1.56, .64, 1) both; }
-  .sticker small { display: block; margin-top: 1px; font-size: 0.43rem; font-weight: 800; letter-spacing: 0.12em; }
-  @keyframes sticker-pop { from { transform: rotate(-30deg) scale(.3); opacity: 0; } to { transform: rotate(-9deg) scale(1); opacity: 1; } }
-  @media (prefers-reduced-motion: reduce) { .sticker { animation: none; } }
   .pbody { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px 12px; flex: 1; }
   .pname { font-weight: 800; font-size: 0.78rem; line-height: 1.15; text-transform: uppercase; }
   .price { font-weight: 800; font-size: 1.3rem; line-height: 1; color: var(--accent); }
@@ -556,66 +548,6 @@
     .reel-btn { min-height: 44px; padding: 14px 18px; }
     .ig-handle { display: inline-block; padding: 12px 0 8px; }
     .btn { min-height: 44px; }
-  }
-  /* 5% off popup: slides up shortly after the page opens */
-  .offer { position: fixed; inset: 0; z-index: 70; display: grid; align-items: end; justify-items: center; background: rgba(10, 26, 66, .62); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); opacity: 0; transition: opacity .35s ease; }
-  .offer.show { opacity: 1; }
-  .offer-card:focus, .offer-card:focus-visible { outline: none; }
-  .offer-card { position: relative; box-sizing: border-box; width: min(100%, 480px); max-height: 94vh; max-height: 94dvh; overflow-y: auto; overscroll-behavior: contain; color: var(--white); text-align: left;
-    background: radial-gradient(120% 90% at 88% 0%, #2c5cb8 0%, var(--navy) 52%, #142c63 100%) border-box no-repeat; background-color: var(--navy);
-    border-top: 3px solid var(--sky); border-radius: 28px 28px 0 0; padding: 12px 24px calc(24px + env(safe-area-inset-bottom, 0px));
-    box-shadow: 0 -18px 60px rgba(8, 20, 54, .55); transform: translateY(105%); will-change: transform; }
-  .offer.show .offer-card { animation: offer-up .5s cubic-bezier(.16, 1, .3, 1) both; }
-  .offer.leaving .offer-card { animation: offer-down .3s cubic-bezier(.4, 0, 1, 1) both; }
-  @keyframes offer-up { from { transform: translateY(38%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-  @keyframes offer-down { from { transform: translateY(0); opacity: 1; } to { transform: translateY(38%); opacity: 0; } }
-  @keyframes offer-up-d { from { transform: translateY(24vh); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-  @keyframes offer-down-d { from { transform: translateY(0); opacity: 1; } to { transform: translateY(18vh); opacity: 0; } }
-  .offer-grab { display: grid; place-items: center; height: 26px; margin: 0 -24px; touch-action: none; cursor: grab; }
-  .offer-grab span { width: 46px; height: 5px; border-radius: 99px; background: color-mix(in srgb, var(--sky) 70%, transparent); }
-  .offer-x { position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; margin: 0; padding: 0; border: 0; border-radius: 50%; background: color-mix(in srgb, var(--white) 14%, transparent); color: var(--white); font: 400 1.7rem/1 var(--font); cursor: pointer; display: grid; place-items: center; -webkit-tap-highlight-color: transparent; }
-  .offer-x:hover { background: color-mix(in srgb, var(--white) 24%, transparent); }
-  .offer-logo { display: block; width: 138px; height: auto; margin: 4px 0 14px; }
-  .offer-hero { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
-  .offer-badge { flex: 0 0 auto; width: 92px; height: 92px; border-radius: 50%; display: grid; place-content: center; text-align: center; background: var(--sky); color: var(--navy); transform: rotate(-7deg); box-shadow: 0 0 0 5px color-mix(in srgb, var(--sky) 28%, transparent), 0 10px 26px rgba(8, 20, 54, .5); }
-  .offer-badge b { font: 800 2.15rem/0.95 var(--font); letter-spacing: -0.03em; }
-  .offer-badge span { font: 700 0.78rem/1 var(--font); letter-spacing: 0.22em; padding-left: 0.22em; margin-top: 3px; }
-  .offer-card h2 { font-size: clamp(1.4rem, 5.6vw, 1.75rem); text-transform: none; letter-spacing: -0.015em; line-height: 1.12; color: var(--white); margin: 0 0 6px; }
-  .offer-card .offer-copy { font-size: 0.95rem; line-height: 1.5; color: color-mix(in srgb, var(--white) 86%, transparent); }
-  .offer-field { display: grid; gap: 7px; margin: 0 0 10px; }
-  .offer-field span { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sky); }
-  .offer-field input { font: 600 1.1rem var(--font); letter-spacing: 0.01em; box-sizing: border-box; width: 100%; min-width: 0; height: 56px; padding: 0 18px; border-radius: 16px; border: 2px solid transparent; background: var(--white); color: var(--navy); }
-  .offer-field input::placeholder { color: #8da3c4; font-weight: 500; }
-  .offer-field input:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
-  .offer-field input[aria-invalid="true"] { border-color: #ff8f85; }
-  .offer-err { margin: 0 0 10px; font-size: 0.86rem; font-weight: 600; color: #ffb4ac; }
-  .offer-cta { width: 100%; min-height: 56px; cursor: pointer; font-size: 1rem; }
-  .offer-cta:disabled { opacity: .7; cursor: progress; transform: none; }
-  .offer-skip { display: block; margin: 12px auto 0; padding: 10px 16px; border: 0; background: none; font: 600 0.9rem var(--font); color: color-mix(in srgb, var(--white) 78%, transparent); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-  .offer-skip:hover { color: var(--white); }
-  .offer-fine { margin-top: 6px; font-size: 0.74rem; line-height: 1.45; color: color-mix(in srgb, var(--white) 62%, transparent); text-align: center; }
-  .offer-sure { text-align: center; padding: 10px 0 6px; }
-  .offer-sure .offer-badge { margin: 0 auto 14px; }
-  .offer-sure h2 { margin: 0 0 8px; }
-  .offer-sure .offer-copy { margin: 0 auto 18px; max-width: 34ch; }
-  .offer-done { text-align: center; padding: 14px 0 6px; }
-  .offer-done .tick { width: 84px; height: 84px; margin: 0 auto 16px; border-radius: 50%; display: grid; place-items: center; background: var(--sky); color: var(--navy); box-shadow: 0 0 0 6px color-mix(in srgb, var(--sky) 28%, transparent); }
-  .offer-done .tick svg { width: 40px; height: 40px; fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 30; stroke-dashoffset: 30; animation: offer-tick .55s .25s ease forwards; }
-  @keyframes offer-tick { to { stroke-dashoffset: 0; } }
-  .offer-done .offer-copy { margin: 0 auto 20px; max-width: 32ch; }
-  .offer-done .btn { min-height: 54px; }
-  @media (min-width: 640px) {
-    .offer { align-items: center; }
-    .offer-card { border-radius: 28px; border: 2px solid color-mix(in srgb, var(--sky) 55%, transparent); padding: 18px 30px 30px; box-shadow: 0 30px 80px rgba(8, 20, 54, .6); }
-    .offer.show .offer-card { animation-name: offer-up-d; }
-    .offer.leaving .offer-card { animation-name: offer-down-d; }
-    .offer-grab { display: none; }
-    .offer-logo { margin-top: 8px; margin-bottom: 20px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .offer, .offer.show { transition: none; }
-    .offer.show .offer-card, .offer.leaving .offer-card { animation: none; transform: none; }
-    .offer-done .tick svg { animation: none; stroke-dashoffset: 0; }
   }
 </style>
 </head>
@@ -1097,49 +1029,6 @@ svg.zin .rl,svg.zin .sh{display:inline}
   </div>
 </footer>
 
-<div class="offer" id="offer" role="dialog" aria-modal="true" aria-labelledby="offer-title" hidden>
-  <div class="offer-card" id="offer-card" tabindex="-1">
-    <div class="offer-grab" id="offer-grab" aria-hidden="true"><span></span></div>
-    <button type="button" class="offer-x" id="offer-x" aria-label="Close offer">&times;</button>
-    <div id="offer-ask">
-      <img class="offer-logo" id="offer-logo" alt="Redeemed Auto Care" width="138" height="37">
-      <div class="offer-hero">
-        <div class="offer-badge" aria-hidden="true"><b>5%</b><span>OFF</span></div>
-        <div>
-          <h2 id="offer-title">Get 5% off your detail</h2>
-          <p class="offer-copy">Pop in your number and we will add 5% off when we confirm your quote.</p>
-        </div>
-      </div>
-      <form id="offer-form" novalidate>
-        <label class="offer-field"><span>Your name</span>
-          <input type="text" name="name" id="offer-name" autocomplete="given-name" placeholder="First name" aria-describedby="offer-err" required>
-        </label>
-        <label class="offer-field"><span>Mobile number</span>
-          <input type="tel" name="phone" id="offer-phone" inputmode="tel" autocomplete="tel" placeholder="022 123 4567" aria-describedby="offer-err" required>
-        </label>
-        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-        <p class="offer-err" id="offer-err" role="alert" hidden></p>
-        <button type="submit" class="btn offer-cta" id="offer-cta">Claim 5% off</button>
-      </form>
-      <button type="button" class="offer-skip" id="offer-skip">No thanks</button>
-      <p class="offer-fine">We will only use your number to follow up about your discount and booking.</p>
-    </div>
-    <div class="offer-sure" id="offer-sure" hidden>
-      <div class="offer-badge" aria-hidden="true"><b>5%</b><span>OFF</span></div>
-      <h2 id="offer-sure-title">Are you sure?</h2>
-      <p class="offer-copy">This 5% off is only available right now. Once you close this, there are no other opportunities to claim it.</p>
-      <button type="button" class="btn offer-cta" id="offer-sure-claim">Claim my 5% off</button>
-      <button type="button" class="offer-skip" id="offer-sure-pass">No thanks, I will pass</button>
-    </div>
-    <div class="offer-done" id="offer-done" hidden>
-      <div class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.6 4.6L19 7.6"/></svg></div>
-      <h2 id="offer-done-title">You are in!</h2>
-      <p class="offer-copy">Your 5% off is saved. We will apply it when we confirm your quote.</p>
-      <a class="btn" href="#quote" id="offer-go">Build my quote</a>
-    </div>
-  </div>
-</div>
-
 <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Customer review" hidden>
   <div class="sheet">
     <button class="close" type="button" id="close" aria-label="Close review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
@@ -1188,16 +1077,6 @@ svg.zin .rl,svg.zin .sh{display:inline}
       }
       return best;
     }
-    /* Once the popup's 5% off is claimed, every price shows the old price crossed out beside the new one. */
-    function offerOn() { return !!(window.redeemedOffer && window.redeemedOffer.claimed); }
-    function discounted(total) { return Math.round(total * 0.95); }
-    function priceHtml(id, total) {
-      if (!offerOn()) { return money(total); }
-      return '<s class="was"><span class="sr-only">Was </span>' + money(total) + '</s> <span class="now"><span class="sr-only">Now, with 5% off, </span>' + money(discounted(total)) + '</span>';
-    }
-    window.addEventListener('redeemed-offer', function () {
-      if (current === 'details') { recap(); }
-    });
     function fee(key) { var s = sel[key]; return s && typeof s.fee === 'number' ? s.fee : 0; }
     function sharedFees() {
       var f = flow();
@@ -1253,10 +1132,6 @@ svg.zin .rl,svg.zin .sh{display:inline}
         var pkg = { value: id, base: base === 'quote' ? 'quote' : parseInt(base, 10) };
         var total = packageTotal(pkg);
         var pe = label.querySelector('.price'); if (pe) { pe.innerHTML = total === null ? 'By quote' : priceHtml(id, total); }
-        var photo = label.querySelector('.photo'), st = photo.querySelector('.sticker');
-        if (total !== null && offerOn()) {
-          if (!st) { st = document.createElement('span'); st.className = 'sticker'; st.setAttribute('aria-hidden', 'true'); st.innerHTML = '5%<small>OFF</small>'; photo.appendChild(st); }
-        } else if (st) { st.remove(); }
         label.querySelectorAll('.feat.inc').forEach(function (n) { n.remove(); });
         var body = label.querySelector('.pbody');
         function add(text, no) {
@@ -1318,7 +1193,6 @@ svg.zin .rl,svg.zin .sh{display:inline}
       var f = flow();
       backBtn.hidden = key === 'vehicle' || key === 'done' || key === 'cond';   /* the condition step has its own Back in its footer */
       setTrack(TRACK[key]);
-      if (key === 'extras' || (key === 'details' && isQuote())) { try { window.dispatchEvent(new Event('redeemed-condition-done')); } catch (e) {} }   /* condition questions finished: the 5% offer pops up */
       if (key === 'details') { recap(); readout.textContent = 'Review your selections and add your details.'; }
       else if (key === 'extras') { readout.textContent = 'Optional extras. Add any you like, then continue.'; updateExtrasBtn(); }
       else if (key === 'done') { finish(); }
@@ -1342,6 +1216,7 @@ svg.zin .rl,svg.zin .sh{display:inline}
         }, 300);
       }, delay || 0);
     }
+    var PACKAGE_LIST = [{"key": "renewal", "name": "Renewal Detail", "base": 249}, {"key": "revival", "name": "Revival Detail", "base": 349}, {"key": "signature", "name": "Redeemed Signature", "base": 449}];   /* [{key, name, base}] from the site's pricing config (build.py) */
     var ADDON_FACTOR = 0.7;   /* all non-package add-ons (vehicle, ute/van options, travel, condition, pet hair, stains) */
     function pick(key, input, advance) {
       var fee = input.getAttribute('data-fee');
@@ -1380,7 +1255,7 @@ svg.zin .rl,svg.zin .sh{display:inline}
     });
 
 
-    /* Vehicle condition checklist: each ticked item adds its own extra charge (exact amounts, no add-on discount factor). */
+    /* Vehicle condition checklist: each ticked item adds its own extra charge (exact amounts). */
     var CK = {
       dust:   { t: 'cond',  fee: 0 },   sand:  { t: 'cond',  fee: 20 }, mud:   { t: 'cond', fee: 35 },
       crumbs: { t: 'cond',  fee: 10 },  grime: { t: 'cond',  fee: 50 }, odour: { t: 'cond', fee: 0, note: 'assessed on the day' },
@@ -1484,9 +1359,9 @@ svg.zin .rl,svg.zin .sh{display:inline}
       if (!isQuote()) {
         lines.push('');
         lines.push('Totals by package:');
-        [['renewal', 'Renewal Detail', 249], ['revival', 'Revival Detail', 349], ['signature', 'Redeemed Signature', 449]].forEach(function (p) {
-          var t = grandTotal({ value: p[0], base: p[2] });
-          lines.push(p[1] + ' (base $' + p[2] + '): $' + t + (offerOn() ? ' ($' + discounted(t) + ' with 5% off)' : '') + (p[0] === 'renewal' && petStainFees() > 0 ? ' (pet hair and stain removal not included)' : ''));
+        PACKAGE_LIST.forEach(function (p) {
+          var m = pkgMath(p);
+          lines.push(p.name + ' (base $' + p.base + '): ' + fmt2(m.final) + (p.key === 'renewal' && petStainFees() > 0 ? ' (pet hair and stain removal not included)' : ''));
         });
         lines.push('Restoration Detail: by quote');
       }
@@ -1520,18 +1395,32 @@ svg.zin .rl,svg.zin .sh{display:inline}
       o.quote_progress = lines.length ? lines.join('\n') : 'Had not started a quote yet';
       return o;
     };
+    /* Exact package maths for the emails (no rounding to 5/9): everything to the cent. */
+    function fmt2(n) { return '$' + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+    function pkgMath(p) {
+      var sub = p.base + sharedFees() + (p.key === 'renewal' ? 0 : petStainFees()) + extrasTotal();
+      return { sub: sub, final: Math.round(sub * 100) / 100 };
+    }
+    function pricingData() {
+      var f = flow(), opts = [];
+      [['cab', 'Cab'], ['tray', 'Tray cleaning'], ['cargo', 'Cargo area cleaning']].forEach(function (p) {
+        if (f.indexOf(p[0]) > -1 && sel[p[0]] && fee(p[0]) > 0) { opts.push({ label: p[1] + ': ' + sel[p[0]].name, fee: fee(p[0]) }); }
+      });
+      return {
+        quote_only: isQuote(),
+        packages: PACKAGE_LIST,
+        vehicle: sel.vehicle ? { label: sel.vehicle.name, fee: fee('vehicle') } : null,
+        options: opts,
+        travel: sel.area ? { label: sel.area.name, fee: fee('area') } : null,
+        conditions: (sel.cond && sel.cond.items ? sel.cond.items : []).map(function (it) { return { label: it.label, fee: it.fee, group: it.grp, note: it.note || '' }; }),
+        extras: extrasList().map(function (x) { return { label: x.name, price: x.price }; })
+      };
+    }
     function buildPayload() {
       var c = window.redeemedQuote.contact || {};
       var addons = sharedFees() + petStainFees() + extrasTotal();
-      var PK = [['renewal', 'Renewal Detail', 249], ['revival', 'Revival Detail', 349], ['signature', 'Redeemed Signature', 449]];
-      function pkTotals() {
-        return PK.map(function (p) {
-          var t = grandTotal({ value: p[0], base: p[2] });
-          return p[1] + ': $' + t + (offerOn() ? ' ($' + discounted(t) + ' with 5% off)' : '');
-        });
-      }
-      var totals = isQuote() ? [] : pkTotals();
-      var quote = isQuote() ? 'By quote (to be priced after assessment)' : totals.join(' | ');
+      function pkLine(p) { var m = pkgMath(p); return p.name + ': ' + fmt2(m.final); }
+      var quote = isQuote() ? 'By quote (to be priced after assessment)' : PACKAGE_LIST.map(pkLine).join(' | ');
       var payload = {
         name: c.name, phone: c.phone, email: c.email,
         address: c.address,
@@ -1541,18 +1430,15 @@ svg.zin .rl,svg.zin .sh{display:inline}
         vehicle_condition: sel.cond ? sel.cond.all : '',
         requested_extras: extrasText(),
         calculated_quote: quote,
+        pricing: pricingData(),
         quote_breakdown: breakdownText(),
         service_area: sel.area ? sel.area.name : '',
         preferred_day: sel.day ? sel.day.name : '',
         preferred_time: sel.time ? sel.time.name : '',
         page: window.location.href,
         _cc: 'kanyeisaiahjones2@gmail.com',   /* Formspree copies this address on each quote email (needs a plan that supports CC) */
-        _subject: 'New quote request: ' + (c.name || 'website') + (isQuote() ? ' (by quote)' : ' (from $' + grandTotal({ value: 'renewal', base: 249 }) + ')') + ' (' + quote + ')'
+        _subject: 'New quote request: ' + (c.name || 'website') + (isQuote() ? ' (by quote)' : ' (from ' + fmt2(Math.min.apply(null, PACKAGE_LIST.map(function (p) { return pkgMath(p).final; }))) + ')') + ' (' + quote + ')'
       };
-      /* The popup's 5% off is already in the price above; it is also flagged here with the claim phone number. */
-      if (window.redeemedOffer && window.redeemedOffer.claimed) {
-        payload.discount = '5% off claimed via website popup (phone ' + (window.redeemedOffer.phone || 'n/a') + ')';
-      }
       return payload;
     }
     function setSending(on) {
@@ -2135,172 +2021,6 @@ svg.zin .rl,svg.zin .sh{display:inline}
     apply();
   })();
 
-  /* 5% off popup: opens a second after the page loads, slides up, collects a phone number. */
-  (function () {
-    var KEY = 'redeemed_offer_v1', QUIET_DAYS = 0, DELAY = 1000;
-    var root = document.getElementById('offer');
-    if (!root || /[?&]pf=1/.test(location.search)) { return; }   /* pf=1 = hidden preview frame used for the page slide */
-    var card = document.getElementById('offer-card'), form = document.getElementById('offer-form');
-    var nameEl = document.getElementById('offer-name'), phone = document.getElementById('offer-phone'), err = document.getElementById('offer-err'), cta = document.getElementById('offer-cta');
-    var ask = document.getElementById('offer-ask'), done = document.getElementById('offer-done');
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var sending = false, isOpen = false, lastFocus = null;
-    window.redeemedOffer = window.redeemedOffer || { claimed: false, phone: '' };
-
-    function read() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
-    function write(state, extra) { try { localStorage.setItem(KEY, JSON.stringify(Object.assign({ s: state, t: Date.now() }, extra || {}))); } catch (e) {} }
-    var RETRY = 'redeemed_offer_retry_v1';
-    function leadPayload(nm, ph) {
-      var o = {};
-      try { o = (window.redeemedProgress && window.redeemedProgress()) || {}; } catch (e) {}
-      o.name = nm; o.phone = ph; o.discount = '5% off'; o.source = 'Website popup (claimed during quote)'; o.page = window.location.href;
-      o._subject = 'New 5% off claim: ' + nm + ' ' + ph;
-      return o;
-    }
-    function sendLead(p) {
-      return fetch(window.redeemedFormspree || 'https://formspree.io/f/xzerrqyq', {
-        method: 'POST', headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-        body: JSON.stringify(p.payload || { phone: p.phone, discount: '5% off', source: 'Website popup', page: p.page, _subject: 'New 5% off claim: ' + p.phone })
-      });
-    }
-    try {                                              /* deliver any claim that could not be sent last time */
-      var pend = JSON.parse(localStorage.getItem(RETRY) || 'null');
-      if (pend && pend.phone && !/[?&]pf=1/.test(location.search)) {
-        sendLead(pend).then(function (r) { if (r.ok) { localStorage.removeItem(RETRY); } }).catch(function () {});
-      }
-    } catch (e) {}
-    var saved = read();
-    if (saved && saved.s === 'claimed') { window.redeemedOffer = { claimed: true, phone: saved.phone || '' }; try { window.dispatchEvent(new Event('redeemed-offer')); } catch (e) {} }
-    var forced = /[?&]offer(=|&|$)/.test(location.search);
-    var suppressed = !forced && saved && (saved.s === 'claimed' || (saved.s === 'dismissed' && Date.now() - saved.t < QUIET_DAYS * 864e5));
-
-    var logoSrc = document.querySelector('.nav .logo');
-    if (logoSrc) { document.getElementById('offer-logo').src = logoSrc.src; }
-
-    function open() {
-      if (isOpen) { return; }
-      isOpen = true; lastFocus = document.activeElement;
-      root.hidden = false; void root.offsetWidth; root.classList.add('show');
-      setTimeout(function () { if (isOpen) { card.focus({ preventScroll: true }); } }, 60);
-    }
-    function close(why) {
-      if (!isOpen) { return; }
-      isOpen = false;
-      if (why === 'dismiss') { write('dismissed'); }
-      function finish() {
-        root.hidden = true; root.classList.remove('show', 'leaving'); card.style.transform = ''; card.style.animation = '';
-        if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
-      }
-      if (reduce) { finish(); return; }
-      card.style.animation = ''; card.style.transform = '';
-      root.classList.add('leaving'); root.style.opacity = '0';
-      setTimeout(function () { root.style.opacity = ''; finish(); }, 320);
-    }
-    var sure = document.getElementById('offer-sure');
-    function attemptDismiss() {            /* first try to close = "Are you sure?"; a second try really closes */
-      if (!done.hidden) { close('claimed'); return; }
-      if (sure.hidden) {
-        ask.hidden = true; sure.hidden = false;
-        card.style.transition = 'transform .25s ease'; card.style.transform = 'translateY(0)'; setTimeout(function () { card.style.transition = ''; card.style.transform = ''; }, 280);
-        document.getElementById('offer-grab').setAttribute('aria-hidden', 'true');
-        var st = document.getElementById('offer-sure-title'); st.setAttribute('tabindex', '-1'); st.focus({ preventScroll: true });
-        return;
-      }
-      close('dismiss');
-    }
-    document.getElementById('offer-sure-claim').addEventListener('click', function () {
-      sure.hidden = true; ask.hidden = false; try { nameEl.focus({ preventScroll: true }); } catch (e) {}
-    });
-    document.getElementById('offer-sure-pass').addEventListener('click', function () { close('dismiss'); });
-    root.addEventListener('click', function (e) { if (e.target === root) { attemptDismiss(); } });
-    document.getElementById('offer-x').addEventListener('click', attemptDismiss);
-    document.getElementById('offer-skip').addEventListener('click', attemptDismiss);
-    document.getElementById('offer-go').addEventListener('click', function () { close('claimed'); });
-    document.addEventListener('keydown', function (e) {
-      if (!isOpen) { return; }
-      if (e.key === 'Escape') { attemptDismiss(); return; }
-      if (e.key === 'Tab') {
-        var f = Array.prototype.filter.call(card.querySelectorAll('button, a[href], input:not([tabindex="-1"])'), function (n) { return n.offsetParent !== null && !n.disabled; });
-        if (!f.length) { return; }
-        var first = f[0], last = f[f.length - 1];
-        if (e.shiftKey && (document.activeElement === first || document.activeElement === card)) { e.preventDefault(); last.focus(); }
-        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-      }
-    });
-
-    /* Swipe the handle down to put it away (touch screens). */
-    (function () {
-      var grab = document.getElementById('offer-grab'), y0 = null, dy = 0;
-      grab.addEventListener('pointerdown', function (e) { y0 = e.clientY; dy = 0; card.style.animation = 'none'; card.style.transform = 'translateY(0)'; try { grab.setPointerCapture(e.pointerId); } catch (x) {} });
-      grab.addEventListener('pointermove', function (e) { if (y0 === null) { return; } dy = Math.max(0, e.clientY - y0); card.style.transform = 'translateY(' + dy + 'px)'; });
-      function end() {
-        if (y0 === null) { return; }
-        var go = dy > 90; y0 = null;
-        if (go) { attemptDismiss(); }
-        else { card.style.transition = 'transform .25s ease'; card.style.transform = 'translateY(0)'; setTimeout(function () { card.style.transition = ''; }, 260); }
-      }
-      grab.addEventListener('pointerup', end); grab.addEventListener('pointercancel', end);
-    })();
-
-    function showError(msg) {
-      err.textContent = msg; err.hidden = false; phone.setAttribute('aria-invalid', 'true');
-    }
-    function clearError() { err.hidden = true; phone.removeAttribute('aria-invalid'); }
-    phone.addEventListener('input', clearError);
-    function digitsOf(v) { return String(v).replace(/[^0-9]/g, ''); }
-
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (sending) { return; }
-      var who = nameEl.value.trim(), raw = phone.value.trim(), n = digitsOf(raw).length;
-      if (who.length < 2) { showError('Please enter your name.'); nameEl.focus(); return; }
-      if (n < 8 || n > 13) { showError('Please enter a valid phone number.'); phone.focus(); return; }
-      clearError();
-      var lead = leadPayload(who, raw);
-      if (form.elements._gotcha && form.elements._gotcha.value) { complete(raw, who); return; }
-      sending = true; cta.disabled = true; cta.textContent = 'Saving...';
-      var ctrl = window.AbortController ? new AbortController() : null;
-      var timer = setTimeout(function () { if (ctrl) { ctrl.abort(); } }, 20000);
-      fetch(window.redeemedFormspree || 'https://formspree.io/f/xzerrqyq', {
-        method: 'POST',
-        headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-        body: JSON.stringify(lead),
-        signal: ctrl ? ctrl.signal : undefined
-      }).then(function (res) {
-        clearTimeout(timer);
-        if (!res.ok) { throw new Error('HTTP ' + res.status); }
-        sending = false; complete(raw, who);
-      }).catch(function () {
-        /* Could not reach the server right now: the customer has still claimed their 5%, so keep it for them, stop the popup,
-           and keep retrying quietly in the background (every page load) until the number is delivered. */
-        clearTimeout(timer); sending = false;
-        try { localStorage.setItem(RETRY, JSON.stringify({ phone: raw, payload: lead, t: Date.now() })); } catch (e) {}
-        complete(raw, who);
-      });
-    });
-    function complete(raw, who) {
-      window.redeemedOffer = { claimed: true, phone: raw };
-      write('claimed', { phone: raw });
-      try {   /* carry the name and number into the quote form so they do not have to type them twice */
-        var qf = document.getElementById('contact');
-        if (qf && who && qf.elements.name && !qf.elements.name.value) { qf.elements.name.value = who; qf.elements.name.dispatchEvent(new Event('input')); }
-        if (qf && qf.elements.phone && !qf.elements.phone.value) { qf.elements.phone.value = raw; qf.elements.phone.dispatchEvent(new Event('input')); }
-      } catch (e) {}
-      try { window.dispatchEvent(new Event('redeemed-offer')); } catch (e) {}
-      ask.hidden = true; done.hidden = false;
-      document.getElementById('offer-grab').setAttribute('aria-hidden', 'true');
-      document.getElementById('offer-done-title').setAttribute('tabindex', '-1');
-      document.getElementById('offer-done-title').focus({ preventScroll: true });
-    }
-
-    /* The offer now appears when the customer finishes the Condition step of the quote builder (once per visit, unless claimed). */
-    var offered = false;
-    window.addEventListener('redeemed-condition-done', function () {
-      if (suppressed || offered || window.redeemedOffer.claimed) { return; }
-      offered = true; setTimeout(open, 350);
-    });
-    if (forced) { setTimeout(open, DELAY); }   /* ?offer in the address still opens it straight away for previewing */
-  })();
 </script>
 
 </body>
