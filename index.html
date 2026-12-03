@@ -546,9 +546,9 @@
   .offer-card .offer-copy { font-size: 0.95rem; line-height: 1.5; color: color-mix(in srgb, var(--white) 86%, transparent); }
   .offer-field { display: grid; gap: 7px; margin: 0 0 10px; }
   .offer-field span { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sky); }
-  .offer-field input[type="tel"] { font: 600 1.1rem var(--font); letter-spacing: 0.01em; box-sizing: border-box; width: 100%; min-width: 0; height: 56px; padding: 0 18px; border-radius: 16px; border: 2px solid transparent; background: var(--white); color: var(--navy); }
-  .offer-field input[type="tel"]::placeholder { color: #8da3c4; font-weight: 500; }
-  .offer-field input[type="tel"]:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
+  .offer-field input { font: 600 1.1rem var(--font); letter-spacing: 0.01em; box-sizing: border-box; width: 100%; min-width: 0; height: 56px; padding: 0 18px; border-radius: 16px; border: 2px solid transparent; background: var(--white); color: var(--navy); }
+  .offer-field input::placeholder { color: #8da3c4; font-weight: 500; }
+  .offer-field input:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
   .offer-field input[aria-invalid="true"] { border-color: #ff8f85; }
   .offer-err { margin: 0 0 10px; font-size: 0.86rem; font-weight: 600; color: #ffb4ac; }
   .offer-cta { width: 100%; min-height: 56px; cursor: pointer; font-size: 1rem; }
@@ -1074,6 +1074,9 @@ svg.zin .rl,svg.zin .sh{display:inline}
         </div>
       </div>
       <form id="offer-form" novalidate>
+        <label class="offer-field"><span>Your name</span>
+          <input type="text" name="name" id="offer-name" autocomplete="given-name" placeholder="First name" aria-describedby="offer-err" required>
+        </label>
         <label class="offer-field"><span>Mobile number</span>
           <input type="tel" name="phone" id="offer-phone" inputmode="tel" autocomplete="tel" placeholder="022 123 4567" aria-describedby="offer-err" required>
         </label>
@@ -1417,6 +1420,24 @@ svg.zin .rl,svg.zin .sh{display:inline}
       if (!isQuote()) { extrasList().forEach(function (x) { out.push(x.name + ' ($' + x.price + ')'); }); }
       return out.length ? out.join(', ') : 'None';
     }
+    /* Everything the customer has filled in so far; sent with the popup's phone number so you can follow up. */
+    window.redeemedProgress = function () {
+      var f = flow(), o = {}, lines = [];
+      function nm(label, key, field) {
+        if (f.indexOf(key) < 0 || !sel[key]) { return; }
+        var s = sel[key]; o[field] = s.name; lines.push(label + ': ' + s.name + (s.fee === 'quote' ? ' (by quote)' : (s.fee > 0 ? ' ($' + s.fee + ')' : '')));
+      }
+      nm('Vehicle', 'vehicle', 'vehicle_size'); nm('Cab', 'cab', 'cab_type'); nm('Tray cleaning', 'tray', 'tray_cleaning'); nm('Cargo area', 'cargo', 'cargo_cleaning');
+      if (sel.area) { o.service_area = sel.area.name; lines.push('Area: ' + sel.area.name + ' (about ' + sel.area.km + ' km)'); }
+      nm('How dirty', 'cond', 'vehicle_condition'); nm('Pet hair', 'pet', 'pet_hair'); nm('Stains', 'stain', 'stains');
+      if (sel.package) { o.selected_services = sel.package.name; lines.push('Package viewed: ' + sel.package.name); }
+      try { var ex = extrasList(); if (ex.length) { o.requested_extras = ex.map(function (x) { return x.name + ' ($' + x.price + ')'; }).join(', '); } } catch (e) {}
+      ['name', 'phone', 'email', 'address', 'vehicle_make_model'].forEach(function (n) {
+        var v = form.elements[n] && form.elements[n].value.trim(); if (v) { o['quote_' + n] = v; lines.push('Typed ' + n.replace(/_/g, ' ') + ': ' + v); }
+      });
+      o.quote_progress = lines.length ? lines.join('\n') : 'Had not started a quote yet';
+      return o;
+    };
     function buildPayload() {
       var c = window.redeemedQuote.contact || {};
       var total = grandTotal(sel.package);
@@ -1467,6 +1488,10 @@ svg.zin .rl,svg.zin .sh{display:inline}
         clearTimeout(timer);
         if (!res.ok) { throw new Error('HTTP ' + res.status); }
         submitted = true;
+        try {   /* also hand the quote to the automatic email + calendar booking script (best effort, once it is switched on) */
+          var QUOTE_API = '';
+          if (QUOTE_API) { var qp = buildPayload(); fetch(QUOTE_API, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(qp), keepalive: true }).catch(function () {}); }
+        } catch (e) {}
         setSending(false);
         finish();
         go(1, 0);
@@ -2020,7 +2045,7 @@ svg.zin .rl,svg.zin .sh{display:inline}
     var root = document.getElementById('offer');
     if (!root || /[?&]pf=1/.test(location.search)) { return; }   /* pf=1 = hidden preview frame used for the page slide */
     var card = document.getElementById('offer-card'), form = document.getElementById('offer-form');
-    var phone = document.getElementById('offer-phone'), err = document.getElementById('offer-err'), cta = document.getElementById('offer-cta');
+    var nameEl = document.getElementById('offer-name'), phone = document.getElementById('offer-phone'), err = document.getElementById('offer-err'), cta = document.getElementById('offer-cta');
     var ask = document.getElementById('offer-ask'), done = document.getElementById('offer-done');
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var sending = false, isOpen = false, lastFocus = null;
@@ -2029,10 +2054,17 @@ svg.zin .rl,svg.zin .sh{display:inline}
     function read() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
     function write(state, extra) { try { localStorage.setItem(KEY, JSON.stringify(Object.assign({ s: state, t: Date.now() }, extra || {}))); } catch (e) {} }
     var RETRY = 'redeemed_offer_retry_v1';
+    function leadPayload(nm, ph) {
+      var o = {};
+      try { o = (window.redeemedProgress && window.redeemedProgress()) || {}; } catch (e) {}
+      o.name = nm; o.phone = ph; o.discount = '5% off'; o.source = 'Website popup (claimed during quote)'; o.page = window.location.href;
+      o._subject = 'New 5% off claim: ' + nm + ' ' + ph;
+      return o;
+    }
     function sendLead(p) {
       return fetch(window.redeemedFormspree || 'https://formspree.io/f/xzerrqyq', {
         method: 'POST', headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-        body: JSON.stringify({ phone: p.phone, discount: '5% off', source: 'Website popup', page: p.page, _subject: 'New 5% off claim: ' + p.phone })
+        body: JSON.stringify(p.payload || { phone: p.phone, discount: '5% off', source: 'Website popup', page: p.page, _subject: 'New 5% off claim: ' + p.phone })
       });
     }
     try {                                              /* deliver any claim that could not be sent last time */
@@ -2081,7 +2113,7 @@ svg.zin .rl,svg.zin .sh{display:inline}
       close('dismiss');
     }
     document.getElementById('offer-sure-claim').addEventListener('click', function () {
-      sure.hidden = true; ask.hidden = false; try { phone.focus({ preventScroll: true }); } catch (e) {}
+      sure.hidden = true; ask.hidden = false; try { nameEl.focus({ preventScroll: true }); } catch (e) {}
     });
     document.getElementById('offer-sure-pass').addEventListener('click', function () { close('dismiss'); });
     root.addEventListener('click', function (e) { if (e.target === root) { attemptDismiss(); } });
@@ -2124,33 +2156,40 @@ svg.zin .rl,svg.zin .sh{display:inline}
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (sending) { return; }
-      var raw = phone.value.trim(), n = digitsOf(raw).length;
+      var who = nameEl.value.trim(), raw = phone.value.trim(), n = digitsOf(raw).length;
+      if (who.length < 2) { showError('Please enter your name.'); nameEl.focus(); return; }
       if (n < 8 || n > 13) { showError('Please enter a valid phone number.'); phone.focus(); return; }
       clearError();
-      if (form.elements._gotcha && form.elements._gotcha.value) { complete(raw); return; }
+      var lead = leadPayload(who, raw);
+      if (form.elements._gotcha && form.elements._gotcha.value) { complete(raw, who); return; }
       sending = true; cta.disabled = true; cta.textContent = 'Saving...';
       var ctrl = window.AbortController ? new AbortController() : null;
       var timer = setTimeout(function () { if (ctrl) { ctrl.abort(); } }, 20000);
       fetch(window.redeemedFormspree || 'https://formspree.io/f/xzerrqyq', {
         method: 'POST',
         headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-        body: JSON.stringify({ phone: raw, discount: '5% off', source: 'Website popup', page: window.location.href, _subject: 'New 5% off claim: ' + raw }),
+        body: JSON.stringify(lead),
         signal: ctrl ? ctrl.signal : undefined
       }).then(function (res) {
         clearTimeout(timer);
         if (!res.ok) { throw new Error('HTTP ' + res.status); }
-        sending = false; complete(raw);
+        sending = false; complete(raw, who);
       }).catch(function () {
         /* Could not reach the server right now: the customer has still claimed their 5%, so keep it for them, stop the popup,
            and keep retrying quietly in the background (every page load) until the number is delivered. */
         clearTimeout(timer); sending = false;
-        try { localStorage.setItem(RETRY, JSON.stringify({ phone: raw, page: window.location.href, t: Date.now() })); } catch (e) {}
-        complete(raw);
+        try { localStorage.setItem(RETRY, JSON.stringify({ phone: raw, payload: lead, t: Date.now() })); } catch (e) {}
+        complete(raw, who);
       });
     });
-    function complete(raw) {
+    function complete(raw, who) {
       window.redeemedOffer = { claimed: true, phone: raw };
       write('claimed', { phone: raw });
+      try {   /* carry the name and number into the quote form so they do not have to type them twice */
+        var qf = document.getElementById('contact');
+        if (qf && who && qf.elements.name && !qf.elements.name.value) { qf.elements.name.value = who; qf.elements.name.dispatchEvent(new Event('input')); }
+        if (qf && qf.elements.phone && !qf.elements.phone.value) { qf.elements.phone.value = raw; qf.elements.phone.dispatchEvent(new Event('input')); }
+      } catch (e) {}
       try { window.dispatchEvent(new Event('redeemed-offer')); } catch (e) {}
       ask.hidden = true; done.hidden = false;
       document.getElementById('offer-grab').setAttribute('aria-hidden', 'true');
