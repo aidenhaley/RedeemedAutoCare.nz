@@ -1481,6 +1481,15 @@ svg.zin .rl,svg.zin .sh{display:inline}
         });
       }
       if (!isQuote()) { extrasList().forEach(function (x) { lines.push('Optional extra: ' + x.name + ' ($' + x.price + ')'); }); }
+      if (!isQuote()) {
+        lines.push('');
+        lines.push('Totals by package:');
+        [['renewal', 'Renewal Detail', 249], ['revival', 'Revival Detail', 349], ['signature', 'Redeemed Signature', 449]].forEach(function (p) {
+          var t = grandTotal({ value: p[0], base: p[2] });
+          lines.push(p[1] + ' (base $' + p[2] + '): $' + t + (offerOn() ? ' ($' + discounted(t) + ' with 5% off)' : '') + (p[0] === 'renewal' && petStainFees() > 0 ? ' (pet hair and stain removal not included)' : ''));
+        });
+        lines.push('Restoration Detail: by quote');
+      }
       return lines.join('\n');
     }
     function extrasText() {
@@ -1514,14 +1523,21 @@ svg.zin .rl,svg.zin .sh{display:inline}
     function buildPayload() {
       var c = window.redeemedQuote.contact || {};
       var addons = sharedFees() + petStainFees() + extrasTotal();
-      var quote = isQuote() ? 'By quote (to be priced after assessment)'
-        : 'Add-ons, travel and condition so far: $' + addons + ' (package base not chosen: Renewal $249, Revival $349, Signature $449). Pet hair and stain charges ($' + petStainFees() + ') do not apply to Renewal.' + (offerOn() ? ' 5% off claimed.' : '');
+      var PK = [['renewal', 'Renewal Detail', 249], ['revival', 'Revival Detail', 349], ['signature', 'Redeemed Signature', 449]];
+      function pkTotals() {
+        return PK.map(function (p) {
+          var t = grandTotal({ value: p[0], base: p[2] });
+          return p[1] + ': $' + t + (offerOn() ? ' ($' + discounted(t) + ' with 5% off)' : '');
+        });
+      }
+      var totals = isQuote() ? [] : pkTotals();
+      var quote = isQuote() ? 'By quote (to be priced after assessment)' : totals.join(' | ');
       var payload = {
         name: c.name, phone: c.phone, email: c.email,
         address: c.address,
         vehicle_make_model: c.vehicle,
         vehicle_size: sel.vehicle ? sel.vehicle.name : '',
-        selected_services: 'Package to be confirmed on the phone',
+        selected_services: 'Package to be confirmed on the phone (see totals for each package)',
         vehicle_condition: sel.cond ? sel.cond.all : '',
         requested_extras: extrasText(),
         calculated_quote: quote,
@@ -1531,7 +1547,7 @@ svg.zin .rl,svg.zin .sh{display:inline}
         preferred_time: sel.time ? sel.time.name : '',
         page: window.location.href,
         _cc: 'kanyeisaiahjones2@gmail.com',   /* Formspree copies this address on each quote email (needs a plan that supports CC) */
-        _subject: 'New quote request: ' + (c.name || 'website') + (isQuote() ? ' (by quote)' : ' (add-ons $' + addons + ')') + ' (' + quote + ')'
+        _subject: 'New quote request: ' + (c.name || 'website') + (isQuote() ? ' (by quote)' : ' (from $' + grandTotal({ value: 'renewal', base: 249 }) + ')') + ' (' + quote + ')'
       };
       /* The popup's 5% off is already in the price above; it is also flagged here with the claim phone number. */
       if (window.redeemedOffer && window.redeemedOffer.claimed) {
