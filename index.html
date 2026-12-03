@@ -1465,7 +1465,7 @@ svg.zin .rl,svg.zin .sh{display:inline}
         if (!res.ok) { throw new Error('HTTP ' + res.status); }
         submitted = true;
         try {   /* also hand the quote to the automatic email + calendar booking script (best effort, once it is switched on) */
-          var QUOTE_API = '';
+          var QUOTE_API = 'https://script.google.com/macros/s/AKfycbxYKfRjwUO8dO_NodoXuwgmYY8il_T-xnjMevYUN3ub-vO5-Zobk475JR9H2Yt-VjhH9g/exec';
           if (QUOTE_API) { var qp = buildPayload(); fetch(QUOTE_API, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(qp), keepalive: true }).catch(function () {}); }
         } catch (e) {}
         setSending(false);
