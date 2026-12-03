@@ -1436,7 +1436,6 @@ svg.zin .rl,svg.zin .sh{display:inline}
         preferred_day: sel.day ? sel.day.name : '',
         preferred_time: sel.time ? sel.time.name : '',
         page: window.location.href,
-        _cc: 'kanyeisaiahjones2@gmail.com',   /* Formspree copies this address on each quote email (needs a plan that supports CC) */
         _subject: 'New quote request: ' + (c.name || 'website') + (isQuote() ? ' (by quote)' : ' (from ' + fmt2(Math.min.apply(null, PACKAGE_LIST.map(function (p) { return pkgMath(p).final; }))) + ')') + ' (' + quote + ')'
       };
       return payload;
